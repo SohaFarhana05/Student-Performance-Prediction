@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Grade Predictor</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; max-width: 640px; margin: 2rem auto; }
+      label { display:block; margin-top: 0.8rem }
+      input { width:100%; padding:0.5rem; font-size:1rem }
+      button { margin-top:1rem; padding:0.6rem 1rem }
+      #result { margin-top:1rem; font-weight:700 }
+    </style>
+  </head>
+  <body>
+    <h1>Student Grade Predictor</h1>
+    <form id="predict-form">
+      <label>Attendance (0.0 - 1.0)
+        <input name="attendance" value="0.8" />
+      </label>
+      <label>Study hours (per day average)
+        <input name="study_hours" value="2.5" />
+      </label>
+      <label>Motivation (1-10)
+        <input name="motivation" value="6" />
+      </label>
+      <label>Previous grade (0-100)
+        <input name="previous_grade" value="70" />
+      </label>
+      <button type="submit">Predict</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+      const form = document.getElementById('predict-form');
+      const result = document.getElementById('result');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const body = {};
+        formData.forEach((v,k)=>body[k]=v);
+        result.textContent = 'Predicting...';
+        try{
+          const res = await fetch('/predict', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          const json = await res.json();
+          if (json.predicted_final_grade !== undefined) {
+            result.textContent = `Predicted final grade: ${json.predicted_final_grade.toFixed(2)}`;
+          } else if (json.error) {
+            result.textContent = `Error: ${json.error}`;
+          } else {
+            result.textContent = JSON.stringify(json);
+          }
+        }catch(err){ result.textContent = 'Request failed: '+err }
+      })
+    </script>
+  </body>
+</html>

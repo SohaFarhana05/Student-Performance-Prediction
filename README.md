@@ -1,4 +1,4 @@
-# Student Performance Prediction (CuteML)
+# Student Performance Prediction
 
 Motivation
 - A tiny, cute project that predicts student final grades from attendance, study hours, motivation, and previous grade. Nice for portfolios and learning ML basics.
@@ -33,3 +33,16 @@ What this repo contains
 
 Notes
 - This is intentionally small. To expand: add cross-validation, feature engineering, or a simple Streamlit UI.
+
+Frontend
+- A lightweight Flask frontend is included at `app.py` and serves a small HTML form at `/` where you can enter new student features and get a predicted `final_grade` from the trained model.
+
+To run the Flask app after installing dependencies and running the training pipeline:
+
+```bash
+# make sure model exists (runs training):
+python run.py
+
+# start the Flask app:
+FLASK_APP=app.py flask run
+```
